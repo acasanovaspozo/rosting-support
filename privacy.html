@@ -163,7 +163,7 @@ details p{margin:0 0 20px;color:var(--muted)}
 <h3>Crew sharing data</h3>
 <p>If you use the crew directory and sharing features: your handle, name, role, base, public key, friend requests and responses, and the roster snapshots you choose to share (see section 3).</p>
 <h3>Referrals and subscription</h3>
-<p>If you use referrals, our referral server receives a Sign in with Apple identity token (we request no name or email scopes; the server extracts only Apple&#x27;s subject identifier), a nonce, your referral code, and StoreKit transaction data (transaction IDs, product, expiry, paid status) to verify your subscription and credit referrals. It does <strong>not</strong> receive your email, name, or device information. Subscriptions themselves are processed by Apple through StoreKit; we never see your payment details.</p>
+<p>Referrals run entirely on Apple services: there is <strong>no Rosting referral server</strong>. If you use referrals, invite, claim and completion records are stored in Apple&#x27;s CloudKit public database, linked to your iCloud account identifier and to a hash of the invite code (never the code itself, and never your name, email or staff number). Because that database is readable by anyone with access to it, those identifiers, hashes and dates are effectively public. Your subscription is verified on your device with StoreKit; no transaction data is sent to Rosting. Subscriptions themselves are processed by Apple through StoreKit; we never see your payment details.</p>
 <h3>What we do not collect</h3>
 <p>Rosting contains no third-party analytics or crash-reporting SDKs, does not track you, does not use IDFA or IDFV, and does not collect your location. Weather shown for layover destinations uses the <strong>airport&#x27;s</strong> coordinates, not yours.</p>
 <h2>2. Where your data is stored</h2>
@@ -171,7 +171,7 @@ details p{margin:0 0 20px;color:var(--muted)}
 <li><strong>On your device:</strong> your roster and profile are stored locally. Widgets, Live Activities, and the Apple Watch app use a shared app-group container and WatchConnectivity; this data does not leave your devices except as described below.</li>
 <li><strong>Your private iCloud (Apple CloudKit private database):</strong> your full roster and private profile sync through your own iCloud account. Sensitive roster fields (staff number, hotel room, crew members, load, raw text) are additionally protected with CloudKit encryption. This is your private iCloud storage, controlled by your Apple ID.</li>
 <li><strong>Apple CloudKit public database:</strong> only the directory and sharing data described in section 3, plus two operational datasets: a destination-information cache (station, flight, hotel/address, wake-up/pickup and portal benefits for Emirates destinations; not personal roster data, but linked to the iCloud account that contributed it) and, only if you opt in, reports of unknown duty codes (airline and code only).</li>
-<li><strong>Our referral server:</strong> only the referral and subscription-verification data described in section 1. No roster, profile, email, or credentials are sent to our server.</li>
+<li><strong>No Rosting server:</strong> Rosting does not operate its own servers for referrals or anything else; the data above lives on your device and in Apple&#x27;s iCloud (private and public databases).</li>
 </ul>
 <h2>3. What other users can see, and your controls</h2>
 <p>Crew sharing is optional. Depending on your visibility settings:</p>
@@ -189,7 +189,7 @@ details p{margin:0 0 20px;color:var(--muted)}
 </ul>
 <h2>5. Third parties</h2>
 <ul>
-<li><strong>Apple:</strong> iCloud/CloudKit (private and public databases), Sign in with Apple (referrals), StoreKit (subscriptions), APNs (push notifications for friend requests, which include the sender&#x27;s name), WeatherKit (destination weather), and EventKit if you export to your calendar (exported events may include hotel room, and crew members only if you enable that preference; they go to your own calendar).</li>
+<li><strong>Apple:</strong> iCloud/CloudKit (private and public databases, including referral records), StoreKit (subscriptions and offer-code redemption), APNs (push notifications for friend requests, which include the sender&#x27;s name), WeatherKit (destination weather), and EventKit if you export to your calendar (exported events may include hotel room, and crew members only if you enable that preference; they go to your own calendar).</li>
 <li><strong>Open-Meteo:</strong> fallback weather provider; it receives airport coordinates and, as with any web request, your IP address.</li>
 <li><strong>Maps:</strong> hotel map links open Apple Maps or Google Maps only when you tap them, under those providers&#x27; own policies.</li>
 </ul>
@@ -198,7 +198,7 @@ details p{margin:0 0 20px;color:var(--muted)}
 <ul>
 <li>Roster and profile data in your private iCloud remain until you delete them in the app or delete the app&#x27;s iCloud data in your device settings. Deleting the app removes local data; iCloud data is managed through your Apple ID.</li>
 <li>Directory and sharing data remain in the public database while your profile is published. Reducing visibility, turning off staff-number sharing, or hiding your photo updates what is published on the next publish. To request removal of your public directory/sharing records, contact us at acasanovaspozo@icloud.com.</li>
-<li>Referral server data (Apple subject identifier, internal UUID, app account token, subscription and referral records) is kept while needed to operate referrals and verify subscriptions. <strong>The referral service does not yet offer in-app account deletion</strong>; to request deletion of your referral data, contact us at acasanovaspozo@icloud.com and we will delete it and confirm. Note that deleting referral data may affect referral credits and subscription verification tied to it.</li>
+<li>Referral records in the CloudKit public database are kept while needed to operate referrals. You can delete the referral records your iCloud account created at any time in the app (<strong>More → Refer a Friend → Delete referral account</strong>); this does not cancel your subscription, and records created by the other party to a referral cannot be deleted by your account. Deleting referral data may remove unredeemed free months.</li>
 <li>Credentials in the device Keychain are removed when you turn off saving, sign out where applicable, or delete the app.</li>
 </ul>
 <h2>7. Your rights</h2>
@@ -225,7 +225,7 @@ details p{margin:0 0 20px;color:var(--muted)}
 <h3>Datos para compartir con compañeros</h3>
 <p>Si usas el directorio y las funciones de compartir: tu handle, nombre, rol, base, clave pública, solicitudes de amistad y respuestas, y las instantáneas de roster que decidas compartir (ver sección 3).</p>
 <h3>Referidos y suscripción</h3>
-<p>Si usas referidos, nuestro servidor de referidos recibe un token de identidad de Sign in with Apple (no pedimos nombre ni email; el servidor extrae solo el identificador de sujeto de Apple), un nonce, tu código de referido y datos de transacciones StoreKit (IDs de transacción, producto, caducidad, estado de pago) para verificar tu suscripción y acreditar referidos. <strong>No</strong> recibe tu email, tu nombre ni información de tu dispositivo. Las suscripciones las procesa Apple mediante StoreKit; nunca vemos tus datos de pago.</p>
+<p>Los referidos funcionan solo con servicios de Apple: <strong>no hay servidor de referidos de Rosting</strong>. Si usas referidos, los registros de invitación, canje y finalización se guardan en la base de datos pública de CloudKit de Apple, vinculados a tu identificador de cuenta iCloud y a un hash del código de invitación (nunca el código en sí, ni tu nombre, email o número de empleado). Como esa base de datos puede leerla cualquiera con acceso a ella, esos identificadores, hashes y fechas son en la práctica públicos. Tu suscripción se verifica en tu dispositivo con StoreKit; no se envían datos de transacciones a Rosting. Las suscripciones las procesa Apple mediante StoreKit; nunca vemos tus datos de pago.</p>
 <h3>Lo que no recopilamos</h3>
 <p>Rosting no contiene SDKs de analítica ni de informes de fallos de terceros, no te rastrea, no usa IDFA ni IDFV y no recopila tu ubicación. El clima de los destinos de layover usa las coordenadas del <strong>aeropuerto</strong>, no las tuyas.</p>
 <h2>2. Dónde se almacenan tus datos</h2>
@@ -233,7 +233,7 @@ details p{margin:0 0 20px;color:var(--muted)}
 <li><strong>En tu dispositivo:</strong> tu roster y tu perfil se guardan localmente. Los widgets, Live Activities y la app de Apple Watch usan un contenedor compartido (App Group) y WatchConnectivity; esos datos no salen de tus dispositivos salvo lo descrito abajo.</li>
 <li><strong>Tu iCloud privado (base de datos privada de Apple CloudKit):</strong> tu roster completo y tu perfil privado se sincronizan a través de tu propia cuenta de iCloud. Los campos sensibles del roster (staff number, habitación, tripulación, carga y texto bruto) están además protegidos con cifrado de CloudKit. Es tu almacenamiento privado de iCloud, controlado por tu Apple ID.</li>
 <li><strong>Base de datos pública de Apple CloudKit:</strong> solo los datos de directorio y compartir descritos en la sección 3, más dos conjuntos operativos: una caché de información de destinos (estación, vuelo, hotel/dirección, wake-up/pickup y beneficios del portal para destinos Emirates; no es roster personal, pero está vinculada a la cuenta de iCloud que la aportó) y, solo si lo activas, reportes de códigos de servicio desconocidos (solo aerolínea y código).</li>
-<li><strong>Nuestro servidor de referidos:</strong> solo los datos de referidos y verificación de suscripción descritos en la sección 1. No se envían roster, perfil, email ni credenciales a nuestro servidor.</li>
+<li><strong>Sin servidor de Rosting:</strong> Rosting no opera servidores propios para referidos ni para nada más; los datos anteriores viven en tu dispositivo y en iCloud de Apple (bases de datos privada y pública).</li>
 </ul>
 <h2>3. Qué pueden ver otros usuarios y tus controles</h2>
 <p>Compartir con compañeros es opcional. Según tus ajustes de visibilidad:</p>
@@ -251,7 +251,7 @@ details p{margin:0 0 20px;color:var(--muted)}
 </ul>
 <h2>5. Terceros</h2>
 <ul>
-<li><strong>Apple:</strong> iCloud/CloudKit (bases de datos privada y pública), Sign in with Apple (referidos), StoreKit (suscripciones), APNs (notificaciones push de solicitudes de amistad, que incluyen el nombre del emisor), WeatherKit (clima de destinos) y EventKit si exportas a tu calendario (los eventos exportados pueden incluir la habitación, y la tripulación solo si activas esa preferencia; van a tu propio calendario).</li>
+<li><strong>Apple:</strong> iCloud/CloudKit (bases de datos privada y pública, incluidos los registros de referidos), StoreKit (suscripciones y canje de códigos de oferta), APNs (notificaciones push de solicitudes de amistad, que incluyen el nombre del emisor), WeatherKit (clima de destinos) y EventKit si exportas a tu calendario (los eventos exportados pueden incluir la habitación, y la tripulación solo si activas esa preferencia; van a tu propio calendario).</li>
 <li><strong>Open-Meteo:</strong> proveedor de clima alternativo; recibe las coordenadas del aeropuerto y, como en cualquier petición web, tu dirección IP.</li>
 <li><strong>Mapas:</strong> los enlaces de mapa del hotel abren Apple Maps o Google Maps solo cuando los tocas, bajo las políticas de esos proveedores.</li>
 </ul>
@@ -260,11 +260,11 @@ details p{margin:0 0 20px;color:var(--muted)}
 <ul>
 <li>Los datos de roster y perfil en tu iCloud privado permanecen hasta que los borres en la app o elimines los datos de iCloud de la app en los ajustes de tu dispositivo. Borrar la app elimina los datos locales; los datos de iCloud se gestionan con tu Apple ID.</li>
 <li>Los datos de directorio y compartir permanecen en la base pública mientras tu perfil esté publicado. Reducir la visibilidad, desactivar el staff number u ocultar tu foto actualiza lo publicado en la siguiente publicación. Para pedir la eliminación de tus registros públicos de directorio/compartir, escríbenos a acasanovaspozo@icloud.com.</li>
-<li>Los datos del servidor de referidos (identificador de sujeto de Apple, UUID interno, token de cuenta de app, registros de suscripción y referidos) se conservan mientras sean necesarios para operar los referidos y verificar suscripciones. <strong>El servicio de referidos aún no ofrece borrado de cuenta dentro de la app</strong>; para pedir el borrado de tus datos de referidos, escríbenos a acasanovaspozo@icloud.com y los borraremos y te lo confirmaremos. Ten en cuenta que borrar los datos de referidos puede afectar a créditos de referido y a la verificación de suscripción vinculados a ellos.</li>
+<li>Los registros de referidos en la base de datos pública de CloudKit se conservan mientras sean necesarios para operar los referidos. Puedes eliminar en cualquier momento los registros de referidos creados por tu cuenta iCloud desde la app (<strong>Más → Recomendar a un amigo → Eliminar cuenta de referidos</strong>); esto no cancela tu suscripción, y los registros creados por la otra parte de un referido no puede eliminarlos tu cuenta. Borrar los datos de referidos puede eliminar meses gratis sin canjear.</li>
 <li>Las credenciales en el Keychain del dispositivo se eliminan al desactivar el guardado, cerrar sesión donde aplique o borrar la app.</li>
 </ul>
 <h2>7. Tus derechos</h2>
-<p>Según dónde vivas, puedes tener derechos de acceso, rectificación, exportación o borrado de tus datos personales, y de oposición o limitación de ciertos tratamientos. Gran parte de tus datos ya está bajo tu control directo en la app y en tu cuenta de iCloud. Para lo que no puedas hacer tú mismo —en especial registros de la base pública y datos del servidor de referidos— escríbenos a acasanovaspozo@icloud.com y te ayudaremos en un plazo razonable. También puedes tener derecho a reclamar ante tu autoridad local de protección de datos.</p>
+<p>Según dónde vivas, puedes tener derechos de acceso, rectificación, exportación o borrado de tus datos personales, y de oposición o limitación de ciertos tratamientos. Gran parte de tus datos ya está bajo tu control directo en la app y en tu cuenta de iCloud. Para lo que no puedas hacer tú mismo —en especial registros de la base pública— escríbenos a acasanovaspozo@icloud.com y te ayudaremos en un plazo razonable. También puedes tener derecho a reclamar ante tu autoridad local de protección de datos.</p>
 <h2>8. Menores</h2>
 <p>Rosting está pensada para tripulación de aerolíneas y no está dirigida a menores. No recopilamos a sabiendas datos de menores.</p>
 <h2>9. Cambios en esta política</h2>
