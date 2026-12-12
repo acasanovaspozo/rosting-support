@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosting Privacy Policy / Política de privacidad de Rosting</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;max-width:44rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:#1a1a1a;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e8e8e8;background:#111}a{color:#7ab8ff}}
+h1{font-size:1.7rem;line-height:1.25}h2{font-size:1.25rem;margin-top:2rem}h3{font-size:1.05rem;margin-top:1.5rem}
+nav{margin-bottom:1.5rem}hr{border:none;border-top:1px solid #888;margin:3rem 0}
+</style>
+</head>
+<body>
+<nav><a href="#en">English</a> · <a href="#es">Español</a></nav>
+<div id="en"></div>
+<h1>Rosting Privacy Policy</h1>
+<p><strong>Effective date:</strong> 12 December 2026</p>
+<p><strong>Contact:</strong> acasanovaspozo@icloud.com</p>
+<p><strong>Data controller:</strong> Adrià Casanovas Pozo</p>
+<p>Rosting is an independent roster viewer for airline crew. <strong>Rosting is not affiliated with, endorsed by, or sponsored by Emirates, Etihad Airways, or AIMS/eCrew.</strong> All airline names and trademarks belong to their respective owners. You sign in to your airline&#x27;s own crew portal with your own credentials, under your own responsibility, and Rosting imports your own roster from the pages you access.</p>
+<p>This policy explains, in plain language, what data Rosting handles, where it is stored, what is shared with other users, and the controls you have.</p>
+<h2>1. Data we handle and why</h2>
+<h3>Your roster</h3>
+<p>When you sync, Rosting imports your roster from your airline portal: flights and duty codes, report and debrief times, aircraft type and registration, load information, crew members listed on your duties, the raw roster text, layover hotel, hotel address and room, wake-up/pickup times, and the staff number shown in your roster. This is used only to display your roster, statistics, rest information, widgets, Live Activities, watch complications, and calendar export.</p>
+<h3>Your profile</h3>
+<p>Name, username/handle, role, airline, base, visibility settings, and profile photos (uploaded by you or obtained from your airline portal). For Etihad profiles, nationality may also be part of the directory profile (see section 3).</p>
+<h3>Crew sharing data</h3>
+<p>If you use the crew directory and sharing features: your handle, name, role, base, public key, friend requests and responses, and the roster snapshots you choose to share (see section 3).</p>
+<h3>Referrals and subscription</h3>
+<p>If you use referrals, our referral server receives a Sign in with Apple identity token (we request no name or email scopes; the server extracts only Apple&#x27;s subject identifier), a nonce, your referral code, and StoreKit transaction data (transaction IDs, product, expiry, paid status) to verify your subscription and credit referrals. It does <strong>not</strong> receive your email, name, or device information. Subscriptions themselves are processed by Apple through StoreKit; we never see your payment details.</p>
+<h3>What we do not collect</h3>
+<p>Rosting contains no third-party analytics or crash-reporting SDKs, does not track you, does not use IDFA or IDFV, and does not collect your location. Weather shown for layover destinations uses the <strong>airport&#x27;s</strong> coordinates, not yours.</p>
+<h2>2. Where your data is stored</h2>
+<ul>
+<li><strong>On your device:</strong> your roster and profile are stored locally. Widgets, Live Activities, and the Apple Watch app use a shared app-group container and WatchConnectivity; this data does not leave your devices except as described below.</li>
+<li><strong>Your private iCloud (Apple CloudKit private database):</strong> your full roster and private profile sync through your own iCloud account. Sensitive roster fields (staff number, hotel room, crew members, load, raw text) are additionally protected with CloudKit encryption. This is your private iCloud storage, controlled by your Apple ID.</li>
+<li><strong>Apple CloudKit public database:</strong> only the directory and sharing data described in section 3, plus two operational datasets: a destination-information cache (station, flight, hotel/address, wake-up/pickup and portal benefits for Emirates destinations; not personal roster data, but linked to the iCloud account that contributed it) and, only if you opt in, reports of unknown duty codes (airline and code only).</li>
+<li><strong>Our referral server:</strong> only the referral and subscription-verification data described in section 1. No roster, profile, email, or credentials are sent to our server.</li>
+</ul>
+<h2>3. What other users can see, and your controls</h2>
+<p>Crew sharing is optional. Depending on your visibility settings:</p>
+<ul>
+<li><strong>Directory:</strong> other Rosting users can find you by handle and see your name, role, and base. For Etihad profiles, nationality may also be shown. Your <strong>staff number is published only if you explicitly turn on &quot;Let crew find me by staff number&quot;</strong> (off by default); turning it off and republishing removes previously published values. Your <strong>profile photo is public only if you choose a public photo source</strong> (hidden by default).</li>
+<li><strong>Public roster (only if you choose Public audience):</strong> a snapshot of roughly ±90 days with duty type, flight number, route, start/end times (UTC), and leave. It does <strong>not</strong> include hotel, hotel room, or crew members. Because it is stored unencrypted in the public database, anyone with access to that database could read it; choose this audience only if you are comfortable with that.</li>
+<li><strong>Friends roster:</strong> for accepted friends, the same limited fields are shared encrypted for the recipient. Friend requests carry iCloud identifiers, handles, and names; family photos shared this way are encrypted.</li>
+<li><strong>Invite links:</strong> if you create an invite link, it contains the name, role, base, duties, handle, key, and optional photo you choose to include. Anyone with the link can open it; share it only with people you trust.</li>
+</ul>
+<p>You can change visibility, staff-number sharing, and photo source at any time in the app&#x27;s settings. Changes apply when your profile/roster is next published.</p>
+<h2>4. Airline credentials</h2>
+<ul>
+<li><strong>Etihad (eCrew):</strong> if you choose to save your credentials, they are stored only in your device&#x27;s Keychain and used in the app&#x27;s embedded web view to sign in to eCrew. You can turn saving off; credentials are then kept only in memory for that sync. They are never sent to Rosting servers or to CloudKit.</li>
+<li><strong>Emirates (Crew Portal):</strong> only your email is kept in the device Keychain to autofill the sign-in form. Your Emirates password is never stored by Rosting; sign-in (including Microsoft Authenticator) happens in the embedded web view of the airline&#x27;s own portal.</li>
+</ul>
+<h2>5. Third parties</h2>
+<ul>
+<li><strong>Apple:</strong> iCloud/CloudKit (private and public databases), Sign in with Apple (referrals), StoreKit (subscriptions), APNs (push notifications for friend requests, which include the sender&#x27;s name), WeatherKit (destination weather), and EventKit if you export to your calendar (exported events may include hotel room, and crew members only if you enable that preference; they go to your own calendar).</li>
+<li><strong>Open-Meteo:</strong> fallback weather provider; it receives airport coordinates and, as with any web request, your IP address.</li>
+<li><strong>Maps:</strong> hotel map links open Apple Maps or Google Maps only when you tap them, under those providers&#x27; own policies.</li>
+</ul>
+<p>We do not sell personal data, and we do not share it for advertising or tracking.</p>
+<h2>6. Retention and deletion</h2>
+<ul>
+<li>Roster and profile data in your private iCloud remain until you delete them in the app or delete the app&#x27;s iCloud data in your device settings. Deleting the app removes local data; iCloud data is managed through your Apple ID.</li>
+<li>Directory and sharing data remain in the public database while your profile is published. Reducing visibility, turning off staff-number sharing, or hiding your photo updates what is published on the next publish. To request removal of your public directory/sharing records, contact us at acasanovaspozo@icloud.com.</li>
+<li>Referral server data (Apple subject identifier, internal UUID, app account token, subscription and referral records) is kept while needed to operate referrals and verify subscriptions. <strong>The referral service does not yet offer in-app account deletion</strong>; to request deletion of your referral data, contact us at acasanovaspozo@icloud.com and we will delete it and confirm. Note that deleting referral data may affect referral credits and subscription verification tied to it.</li>
+<li>Credentials in the device Keychain are removed when you turn off saving, sign out where applicable, or delete the app.</li>
+</ul>
+<h2>7. Your rights</h2>
+<p>Depending on where you live, you may have rights to access, correct, export, or delete your personal data, and to object to or restrict certain processing. Much of your data is already under your direct control in the app and your iCloud account. For anything you cannot do yourself — especially public-database records and referral-server data — contact us at acasanovaspozo@icloud.com and we will help within a reasonable time. You may also have the right to complain to your local data-protection authority.</p>
+<h2>8. Children</h2>
+<p>Rosting is intended for airline crew and is not directed at children. We do not knowingly collect data from children.</p>
+<h2>9. Changes to this policy</h2>
+<p>If we change how Rosting handles data, we will update this policy and its effective date, and where the change is significant we will highlight it in the app or on this page before it takes effect.</p>
+<h2>10. Contact</h2>
+<p>Questions or requests about privacy: <strong>acasanovaspozo@icloud.com</strong></p>
+<p>Data controller: <strong>Adrià Casanovas Pozo</strong></p>
+<hr id="es">
+<h1>Política de privacidad de Rosting</h1>
+<p><strong>Fecha de vigencia:</strong> 12 de diciembre de 2026</p>
+<p><strong>Contacto:</strong> acasanovaspozo@icloud.com</p>
+<p><strong>Responsable del tratamiento:</strong> Adrià Casanovas Pozo</p>
+<p>Rosting es un visor de rosters independiente para tripulación de aerolíneas. <strong>Rosting no está afiliada ni respaldada o patrocinada por Emirates, Etihad Airways ni AIMS/eCrew.</strong> Los nombres y marcas de las aerolíneas pertenecen a sus respectivos propietarios. Inicias sesión en el portal de tu aerolínea con tus propias credenciales, bajo tu responsabilidad, y Rosting importa tu propio roster desde las páginas a las que accedes.</p>
+<p>Esta política explica, en lenguaje claro, qué datos trata Rosting, dónde se almacenan, qué se comparte con otros usuarios y qué controles tienes.</p>
+<h2>1. Datos que tratamos y para qué</h2>
+<h3>Tu roster</h3>
+<p>Al sincronizar, Rosting importa tu roster desde el portal de tu aerolínea: vuelos y códigos de servicio, horas de report y debrief, tipo de avión y matrícula, información de carga, tripulación indicada en tus servicios, texto bruto del roster, hotel de layover, dirección y habitación, horas de wake-up/pickup y el staff number que aparece en tu roster. Se usa solo para mostrar tu roster, estadísticas, información de descanso, widgets, Live Activities, complicaciones del reloj y exportación a calendario.</p>
+<h3>Tu perfil</h3>
+<p>Nombre, username/handle, rol, aerolínea, base, ajustes de visibilidad y fotos de perfil (subidas por ti u obtenidas del portal de tu aerolínea). En perfiles Etihad, la nacionalidad también puede formar parte del perfil del directorio (ver sección 3).</p>
+<h3>Datos para compartir con compañeros</h3>
+<p>Si usas el directorio y las funciones de compartir: tu handle, nombre, rol, base, clave pública, solicitudes de amistad y respuestas, y las instantáneas de roster que decidas compartir (ver sección 3).</p>
+<h3>Referidos y suscripción</h3>
+<p>Si usas referidos, nuestro servidor de referidos recibe un token de identidad de Sign in with Apple (no pedimos nombre ni email; el servidor extrae solo el identificador de sujeto de Apple), un nonce, tu código de referido y datos de transacciones StoreKit (IDs de transacción, producto, caducidad, estado de pago) para verificar tu suscripción y acreditar referidos. <strong>No</strong> recibe tu email, tu nombre ni información de tu dispositivo. Las suscripciones las procesa Apple mediante StoreKit; nunca vemos tus datos de pago.</p>
+<h3>Lo que no recopilamos</h3>
+<p>Rosting no contiene SDKs de analítica ni de informes de fallos de terceros, no te rastrea, no usa IDFA ni IDFV y no recopila tu ubicación. El clima de los destinos de layover usa las coordenadas del <strong>aeropuerto</strong>, no las tuyas.</p>
+<h2>2. Dónde se almacenan tus datos</h2>
+<ul>
+<li><strong>En tu dispositivo:</strong> tu roster y tu perfil se guardan localmente. Los widgets, Live Activities y la app de Apple Watch usan un contenedor compartido (App Group) y WatchConnectivity; esos datos no salen de tus dispositivos salvo lo descrito abajo.</li>
+<li><strong>Tu iCloud privado (base de datos privada de Apple CloudKit):</strong> tu roster completo y tu perfil privado se sincronizan a través de tu propia cuenta de iCloud. Los campos sensibles del roster (staff number, habitación, tripulación, carga y texto bruto) están además protegidos con cifrado de CloudKit. Es tu almacenamiento privado de iCloud, controlado por tu Apple ID.</li>
+<li><strong>Base de datos pública de Apple CloudKit:</strong> solo los datos de directorio y compartir descritos en la sección 3, más dos conjuntos operativos: una caché de información de destinos (estación, vuelo, hotel/dirección, wake-up/pickup y beneficios del portal para destinos Emirates; no es roster personal, pero está vinculada a la cuenta de iCloud que la aportó) y, solo si lo activas, reportes de códigos de servicio desconocidos (solo aerolínea y código).</li>
+<li><strong>Nuestro servidor de referidos:</strong> solo los datos de referidos y verificación de suscripción descritos en la sección 1. No se envían roster, perfil, email ni credenciales a nuestro servidor.</li>
+</ul>
+<h2>3. Qué pueden ver otros usuarios y tus controles</h2>
+<p>Compartir con compañeros es opcional. Según tus ajustes de visibilidad:</p>
+<ul>
+<li><strong>Directorio:</strong> otros usuarios de Rosting pueden encontrarte por tu handle y ver tu nombre, rol y base. En perfiles Etihad también puede mostrarse la nacionalidad. Tu <strong>staff number solo se publica si activas explícitamente «Let crew find me by staff number»</strong> (desactivado por defecto); desactivarlo y republicar elimina los valores publicados antes. Tu <strong>foto de perfil solo es pública si eliges una fuente de foto pública</strong> (oculta por defecto).</li>
+<li><strong>Roster público (solo si eliges audiencia Public):</strong> una instantánea de unos ±90 días con tipo de servicio, número de vuelo, ruta, horas de inicio/fin (UTC) y vacaciones. <strong>No</strong> incluye hotel, habitación ni tripulación. Como se guarda sin cifrar en la base de datos pública, cualquiera con acceso a esa base podría leerla; elige esta audiencia solo si te sientes cómodo con ello.</li>
+<li><strong>Roster para amigos:</strong> para amigos aceptados, los mismos campos limitados se comparten cifrados para el destinatario. Las solicitudes de amistad llevan identificadores de iCloud, handles y nombres; las fotos familiares compartidas así van cifradas.</li>
+<li><strong>Enlaces de invitación:</strong> si creas un enlace de invitación, contiene el nombre, rol, base, servicios, handle, clave y foto opcional que decidas incluir. Cualquiera con el enlace puede abrirlo; compártelo solo con personas de confianza.</li>
+</ul>
+<p>Puedes cambiar la visibilidad, el compartir staff number y la fuente de foto en cualquier momento en los ajustes de la app. Los cambios se aplican la próxima vez que se publique tu perfil/roster.</p>
+<h2>4. Credenciales de aerolínea</h2>
+<ul>
+<li><strong>Etihad (eCrew):</strong> si eliges guardar tus credenciales, se almacenan solo en el Keychain de tu dispositivo y se usan en la vista web integrada de la app para iniciar sesión en eCrew. Puedes desactivar el guardado; entonces las credenciales se mantienen solo en memoria durante esa sincronización. Nunca se envían a servidores de Rosting ni a CloudKit.</li>
+<li><strong>Emirates (Crew Portal):</strong> solo se guarda tu email en el Keychain del dispositivo para autorrellenar el formulario. Rosting nunca almacena tu contraseña de Emirates; el inicio de sesión (incluido Microsoft Authenticator) ocurre en la vista web integrada del propio portal de la aerolínea.</li>
+</ul>
+<h2>5. Terceros</h2>
+<ul>
+<li><strong>Apple:</strong> iCloud/CloudKit (bases de datos privada y pública), Sign in with Apple (referidos), StoreKit (suscripciones), APNs (notificaciones push de solicitudes de amistad, que incluyen el nombre del emisor), WeatherKit (clima de destinos) y EventKit si exportas a tu calendario (los eventos exportados pueden incluir la habitación, y la tripulación solo si activas esa preferencia; van a tu propio calendario).</li>
+<li><strong>Open-Meteo:</strong> proveedor de clima alternativo; recibe las coordenadas del aeropuerto y, como en cualquier petición web, tu dirección IP.</li>
+<li><strong>Mapas:</strong> los enlaces de mapa del hotel abren Apple Maps o Google Maps solo cuando los tocas, bajo las políticas de esos proveedores.</li>
+</ul>
+<p>No vendemos datos personales ni los compartimos para publicidad o rastreo.</p>
+<h2>6. Conservación y borrado</h2>
+<ul>
+<li>Los datos de roster y perfil en tu iCloud privado permanecen hasta que los borres en la app o elimines los datos de iCloud de la app en los ajustes de tu dispositivo. Borrar la app elimina los datos locales; los datos de iCloud se gestionan con tu Apple ID.</li>
+<li>Los datos de directorio y compartir permanecen en la base pública mientras tu perfil esté publicado. Reducir la visibilidad, desactivar el staff number u ocultar tu foto actualiza lo publicado en la siguiente publicación. Para pedir la eliminación de tus registros públicos de directorio/compartir, escríbenos a acasanovaspozo@icloud.com.</li>
+<li>Los datos del servidor de referidos (identificador de sujeto de Apple, UUID interno, token de cuenta de app, registros de suscripción y referidos) se conservan mientras sean necesarios para operar los referidos y verificar suscripciones. <strong>El servicio de referidos aún no ofrece borrado de cuenta dentro de la app</strong>; para pedir el borrado de tus datos de referidos, escríbenos a acasanovaspozo@icloud.com y los borraremos y te lo confirmaremos. Ten en cuenta que borrar los datos de referidos puede afectar a créditos de referido y a la verificación de suscripción vinculados a ellos.</li>
+<li>Las credenciales en el Keychain del dispositivo se eliminan al desactivar el guardado, cerrar sesión donde aplique o borrar la app.</li>
+</ul>
+<h2>7. Tus derechos</h2>
+<p>Según dónde vivas, puedes tener derechos de acceso, rectificación, exportación o borrado de tus datos personales, y de oposición o limitación de ciertos tratamientos. Gran parte de tus datos ya está bajo tu control directo en la app y en tu cuenta de iCloud. Para lo que no puedas hacer tú mismo —en especial registros de la base pública y datos del servidor de referidos— escríbenos a acasanovaspozo@icloud.com y te ayudaremos en un plazo razonable. También puedes tener derecho a reclamar ante tu autoridad local de protección de datos.</p>
+<h2>8. Menores</h2>
+<p>Rosting está pensada para tripulación de aerolíneas y no está dirigida a menores. No recopilamos a sabiendas datos de menores.</p>
+<h2>9. Cambios en esta política</h2>
+<p>Si cambiamos cómo Rosting trata los datos, actualizaremos esta política y su fecha de vigencia y, cuando el cambio sea significativo, lo destacaremos en la app o en esta página antes de que entre en vigor.</p>
+<h2>10. Contacto</h2>
+<p>Preguntas o solicitudes sobre privacidad: <strong>acasanovaspozo@icloud.com</strong></p>
+<p>Responsable del tratamiento: <strong>Adrià Casanovas Pozo</strong></p>
+</body>
+</html>
