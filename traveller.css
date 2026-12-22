@@ -1,0 +1,86 @@
+.traveller {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: calc(var(--lift, 0px) + 20px + env(safe-area-inset-bottom));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.traveller[hidden], body:has(dialog[open]) .traveller { display: none }
+.traveller button { pointer-events: auto }
+.passport {
+  width: 64px;
+  height: 68px;
+  border-radius: 50%;
+  position: relative;
+}
+.passport::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 31%;
+  width: 54%;
+  height: 6px;
+  background: #71344133;
+  filter: blur(3px);
+  border-radius: 50%;
+}
+.passport img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 2px #75302924);
+}
+.traveller .passport:hover, .traveller .dismiss:hover { background: transparent }
+.notice {
+  order: -1;
+  position: relative;
+  background: white;
+  border-radius: 18px;
+  padding: 11px 38px 11px 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  box-shadow: 0 5px 24px #5721371a, 0 0 0 1px #5721370a;
+  transform-origin: right center;
+}
+.notice::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: white;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.notice strong { display:block; font-size: 15px; color: var(--red) }
+.dismiss {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 38px;
+  font-size: 20px;
+  border-radius: 16px;
+}
+.dismiss:hover { color: var(--red) }
+@media (max-width: 800px) {
+  .traveller { right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--lift, 0px) + 12px + env(safe-area-inset-bottom)) }
+  .passport { width: 48px; height: 54px }
+  .notice { font-size: 12px; padding: 9px 34px 9px 12px }
+  .notice strong { font-size: 14px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .traveller.arriving .passport { animation: arrive .48s cubic-bezier(.2,.8,.25,1) both }
+  .traveller.arriving .notice { animation: speak .28s .35s ease-out both }
+  .traveller.arriving img { animation: hover-flight 2s .48s ease-in-out 2 }
+  .traveller.arriving .passport::before { animation: shadow-flight 2s .48s ease-in-out 2 }
+  @keyframes arrive { from { opacity:0; transform:translateY(24px) rotate(8deg) } }
+  @keyframes speak { from { opacity:0; transform:translateX(6px) scale(.96) } }
+  @keyframes hover-flight { 50% { transform:translateY(-5px) rotate(-4deg) } }
+  @keyframes shadow-flight { 50% { transform:scaleX(.7); opacity:.55 } }
+}
