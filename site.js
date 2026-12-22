@@ -76,54 +76,23 @@ for (const link of document.querySelectorAll('.switch a')) {
     }
   }
 
-  function rise(node, delay = 0) {
-    play(node, [{opacity:0.25, transform:'translateY(16px)'}, {opacity:1, transform:'none'}], 500, delay);
-  }
   if ('IntersectionObserver' in window) {
-    const entrances = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const node = entry.target;
-        if (node.matches('.scene') && node.dataset.flying) {
-          const running = node.getAnimations({subtree:true});
-          if (!running.length) entrances.unobserve(node);
-          for (const animation of running) {
-            if (entry.isIntersecting) animation.play();
-            else animation.pause();
-          }
-          continue;
+    const observer = new IntersectionObserver(entries => {
+      for (const {target: scene, isIntersecting} of entries) {
+        if (!scene.dataset.flying) {
+          if (!isIntersecting) continue;
+          scene.dataset.flying = 'true';
+          if (!reduce.matches) takeOff(scene);
         }
-        if (!entry.isIntersecting) continue;
-        entrances.unobserve(node);
-        if (reduce.matches || node.matches(':focus-within')) continue;
-        if (node.matches('.scene')) {
-          node.dataset.flying = 'true';
-          takeOff(node);
-          entrances.observe(node);
+        const animations = scene.getAnimations({subtree:true});
+        if (!animations.length) observer.unobserve(scene);
+        for (const animation of animations) {
+          if (isIntersecting) animation.play();
+          else animation.pause();
         }
-        else if (node.matches('.rail')) {
-          const bounds = node.getBoundingClientRect();
-          let index = 0;
-          for (const slide of node.children) {
-            const rect = slide.getBoundingClientRect();
-            if (rect.left < bounds.right && rect.right > bounds.left) rise(slide.firstChild, index++ * 65);
-          }
-        } else if (node.matches('.columns')) {
-          [...node.children].forEach((column, index) => rise(column, index * 75));
-        } else rise(node);
       }
     }, {threshold:0.06});
-    document.querySelectorAll('.scene, .tour .line, .rail, .columns, .info h2, .plans h2, .doc h1')
-      .forEach(node => entrances.observe(node));
-  }
-
-  for (const details of document.querySelectorAll('details')) {
-    details.addEventListener('toggle', () => {
-      if (details.open) {
-        for (const p of details.querySelectorAll('p')) {
-          play(p, [{opacity:0, transform:'translateY(-5px)'}, {opacity:1, transform:'none'}], 240);
-        }
-      }
-    });
+    document.querySelectorAll('.scene').forEach(scene => observer.observe(scene));
   }
 
   for (const tour of document.querySelectorAll('.tour')) {
@@ -151,7 +120,7 @@ for (const link of document.querySelectorAll('.switch a')) {
     for (const button of [prev, next]) {
       button.onclick = () => rail.scrollBy({
         left: (button === prev ? -1 : 1) * (slides[1].offsetLeft - slides[0].offsetLeft),
-        behavior: reduce.matches ? 'instant' : 'smooth'
+        behavior: 'instant'
       });
     }
 
@@ -162,31 +131,13 @@ for (const link of document.querySelectorAll('.switch a')) {
     function show(index) {
       if (index < 0 || index >= slides.length) return;
       const thumb = slides[index].querySelector('img');
-      const direction = Math.sign(index - current);
       current = index;
       left.disabled = index === 0;
       right.disabled = index === slides.length - 1;
       count.textContent = (index + 1) + ' / ' + slides.length;
       photo.src = thumb.src;
       photo.alt = thumb.alt;
-      photo.getAnimations().forEach(animation => animation.cancel());
-      if (!dialog.open) {
-        const from = thumb.getBoundingClientRect();
-        dialog.showModal();
-        if (!thumb.naturalWidth) return;
-        const to = photo.getBoundingClientRect();
-        const x = from.left + from.width / 2 - to.left - to.width / 2;
-        const y = from.top + from.height / 2 - to.top - to.height / 2;
-        play(photo, [
-          {transform:'translate(' + x + 'px,' + y + 'px) scale(' + from.width / to.width + ')'},
-          {transform:'none'}
-        ], 390);
-        for (const control of [bar, dialog.firstElementChild]) {
-          play(control, [{opacity:0}, {opacity:1}], 200, 160);
-        }
-      } else {
-        play(photo, [{opacity:.35, transform:'translateX(' + direction * 26 + 'px)'}, {opacity:1, transform:'none'}], 270);
-      }
+      if (!dialog.open) dialog.showModal();
     }
     slides.forEach((slide, i) => { slide.onclick = () => show(i); });
     left.onclick = () => show(current - 1);
@@ -215,51 +166,4 @@ for (const link of document.querySelectorAll('.switch a')) {
       slide.focus({preventScroll:true});
     };
   }
-})();
-
-// Pointer effects stay local to the control, including inside the modal.
-(() => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const fine = matchMedia('(hover:hover) and (pointer:fine)');
-  for (const slide of document.querySelectorAll('.slide')) {
-    slide.addEventListener('pointermove', event => {
-      if (reduced.matches || !fine.matches || event.pointerType === 'touch') return;
-      const rect = slide.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      slide.style.setProperty('--pitch', -y * 5 + 'deg');
-      slide.style.setProperty('--yaw', x * 8 + 'deg');
-    });
-  }
-
-  document.addEventListener('pointerdown', event => {
-    if (reduced.matches || event.button !== 0 || !event.isPrimary) return;
-    const control = event.target.closest('.cta, .controls button:enabled, .preview-nav button:enabled');
-    if (!control || !control.animate) return;
-    const box = control.getBoundingClientRect();
-    const wave = document.createElement('span');
-    wave.className = 'press-wave';
-    const diameter = 2 * Math.hypot(box.width, box.height);
-    wave.style.width = wave.style.height = diameter + 'px';
-    wave.style.left = event.clientX - box.left + 'px';
-    wave.style.top = event.clientY - box.top + 'px';
-    control.append(wave);
-    const effect = wave.animate([
-      {transform:'translate(-50%,-50%) scale(0)', opacity:.24},
-      {transform:'translate(-50%,-50%) scale(1)', opacity:0}
-    ], {duration:420, easing:'ease-out'});
-    effect.onfinish = effect.oncancel = () => wave.remove();
-  });
-
-  let previous = document.documentElement.lang;
-  window.addEventListener('hashchange', () => {
-    const lang = document.documentElement.lang;
-    if (previous === lang) return;
-    const toggle = document.querySelector('body > div:not([hidden]) .switch');
-    toggle.style.setProperty('--previous', previous === 'es' ? '100%' : '0%');
-    previous = lang;
-    if (reduced.matches) return;
-    toggle.classList.add('changing');
-    toggle.onanimationend = toggle.onanimationcancel = () => toggle.classList.remove('changing');
-  });
 })();

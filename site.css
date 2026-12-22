@@ -4,7 +4,7 @@ body{margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-se
 .wrap{width:min(1160px,89%);margin:auto}
 a{color:inherit;text-decoration:none}
 button{border:0;background:none;color:inherit;cursor:pointer;padding:0;font:inherit}
-a,button{touch-action:manipulation;transition:color .18s,background-color .18s,transform .18s}
+a,button{touch-action:manipulation;transition:color .18s,background-color .18s}
 :focus-visible{outline:3px solid #1266c4;outline-offset:3px}
 .skip{position:absolute;left:1rem;top:-100px;background:white;padding:1rem;z-index:4}
 .skip:focus{top:0}
@@ -69,10 +69,8 @@ summary{padding:18px 0;cursor:pointer;font-weight:600}
 @media(hover:hover){
  nav a:hover,.link:hover,summary:hover{color:var(--red)}
  .cta:hover{background:#a42341}
- .slide:hover{transform:translateY(-4px)}
  .controls button:enabled:hover,dialog > button:enabled:hover{background:#f9e8e5}
 }
-button:enabled:active,.cta:active{transform:scale(.97)}
 @media(max-width:970px){
  .split{padding:50px 0}
  .slide{flex-basis:calc((100% - 36px)/3)}
@@ -139,14 +137,8 @@ dialog img {
   line-height:1;
 }
 .preview-nav button:enabled:hover { background:#ffffff35 }
-@media (prefers-reduced-motion:no-preference) {
-  dialog[open]::backdrop { animation:shade-in 260ms ease-out }
-  @keyframes shade-in { from { background:transparent } }
-  .cta span { transition:transform 180ms ease-out }
-  .cta:hover span { transform:translateY(3px) }
-}
 
-/* Shared language indicator and pointer feedback */
+/* Language indicator */
 .switch { position:relative; isolation:isolate; display:grid; grid-template-columns:1fr 1fr; text-align:center }
 .switch [aria-pressed=true] { background:none; box-shadow:none }
 .switch::before {
@@ -159,28 +151,6 @@ dialog img {
   box-shadow:0 1px 4px #3c231920;
 }
 [lang="es"] > header .switch::before { transform:translateX(100%) }
-.cta, .controls button, .preview-nav button { position:relative; overflow:hidden }
-.preview-nav button { top:auto; right:auto }
-.press-wave {
-  position:absolute;
-  border-radius:50%;
-  pointer-events:none;
-  background:currentColor;
-  transform:translate(-50%,-50%);
-  opacity:0;
-}
-@media (prefers-reduced-motion:no-preference) {
-  .switch.changing::before { animation:select-language 280ms cubic-bezier(.2,.8,.25,1) }
-  @keyframes select-language { from { transform:translateX(var(--previous)) } }
-  .cta, .controls button, .preview-nav button { transition:transform 120ms ease-out, background-color 160ms }
-}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .slide img { transition:transform 300ms cubic-bezier(.2,.75,.22,1) }
-  .slide:hover img {
-    transform:perspective(1000px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) scale(.985);
-    transition-duration:140ms;
-  }
-}
 
 /* App Store and minimum supported versions */
 .download { margin-top:28px }
@@ -191,11 +161,11 @@ dialog img {
 .devices { padding:0; margin:20px 0 0; gap:clamp(16px,2.25vw,32px); list-style:none }
 .devices li { gap:7px; font-size:14px; font-weight:600; line-height:1.35; text-align:left }
 .devices small { display:block; color:var(--muted); font-weight:400; font-size:13px }
-.devices svg { width:22px; fill:none; stroke:var(--muted); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+.devices svg { width:28px; height:28px; color:#a3304a; flex:none }
 @media(max-width:970px) {
   .devices li { gap:4px; font-size:13px }
   .devices small { font-size:12px }
-  .devices svg { width:18px }
+  .devices svg { width:22px; height:22px }
 }
 @media(max-width:800px) {
   .download { margin-top:20px }
@@ -206,6 +176,7 @@ dialog img {
 @media(max-width:365px) {
   .devices { gap:12px }
   .devices li { gap:3px }
+  .devices svg { width:19px; height:19px }
 }
 @media(max-width:365px), (max-height:670px) and (max-width:800px) {
   .split { padding-top:14px }
