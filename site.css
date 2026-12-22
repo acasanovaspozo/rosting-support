@@ -181,3 +181,39 @@ dialog img {
     transition-duration:140ms;
   }
 }
+
+/* App Store and minimum supported versions */
+.download { margin-top:28px }
+.store, .devices, .devices li { display:flex; align-items:center }
+.store { gap:16px; color:var(--muted); font-size:14px; font-weight:550 }
+.store button:disabled { opacity:1; cursor:default }
+.store img { display:block; width:auto; height:48px }
+.devices { padding:0; margin:20px 0 0; gap:clamp(16px,2.25vw,32px); list-style:none }
+.devices li { gap:7px; font-size:14px; font-weight:600; line-height:1.35; text-align:left }
+.devices small { display:block; color:var(--muted); font-weight:400; font-size:13px }
+.devices svg { width:22px; fill:none; stroke:var(--muted); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+@media(max-width:970px) {
+  .devices li { gap:4px; font-size:13px }
+  .devices small { font-size:12px }
+  .devices svg { width:18px }
+}
+@media(max-width:800px) {
+  .download { margin-top:20px }
+  .store,.devices { justify-content:center }
+  .devices { margin-top:16px }
+  .store img { height:44px }
+}
+@media(max-width:365px) {
+  .devices { gap:12px }
+  .devices li { gap:3px }
+}
+@media(max-width:365px), (max-height:670px) and (max-width:800px) {
+  .split { padding-top:14px }
+  .intro h1 { font-size:48px; margin:10px 0 }
+  .lead { font-size:16px; margin-bottom:12px }
+  .cta,.link { font-size:13px }
+  .cta { padding:11px 12px; gap:6px }
+  .link { margin-left:5px }
+  .download { margin-top:15px }
+  .devices { margin-top:12px }
+}
