@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="544" viewBox="-16 -16 544 544">
+  <title>Rosting</title>
+  <style>
+    .head { transform-origin: 368px 217px }
+    .eyes { transform-origin: 368px 121px }
+    .arm { transform-origin: 451px 224px }
+    .book { transform-origin: 345px 286px }
+    @media (prefers-reduced-motion: no-preference) {
+      .head, .eyes, .arm, .book { animation: 4.8s ease-in-out infinite }
+      .head { animation-name: nod }
+      .eyes { animation-name: blink }
+      .arm { animation-name: lift }
+      .book { animation-name: wave }
+    }
+    @keyframes lift {
+      0%, 12%, 52%, 100% { transform: rotate(0deg) }
+      17% { transform: rotate(-4deg) }
+      24% { transform: rotate(18deg) }
+      31% { transform: rotate(7deg) }
+      38% { transform: rotate(16deg) }
+      47% { transform: rotate(-2deg) }
+    }
+    @keyframes wave {
+      0%, 13%, 54%, 100% { transform: rotate(0deg) }
+      18% { transform: rotate(-2deg) }
+      25% { transform: rotate(-10deg) }
+      32% { transform: rotate(-14deg) }
+      39% { transform: rotate(-7deg) }
+      49% { transform: rotate(3deg) }
+    }
+    @keyframes nod {
+      0%, 13%, 52%, 100% { transform: rotate(0deg) }
+      18% { transform: rotate(-3deg) }
+      27%, 38% { transform: rotate(5deg) }
+      47% { transform: rotate(-2deg) }
+    }
+    @keyframes blink {
+      0%, 15%, 19%, 75%, 79%, 100% { transform: scaleY(1) }
+      17%, 77% { transform: scaleY(.08) }
+    }
+  </style>
+  <!-- Feet and trousers -->
+  <g fill="#6e768f">
+    <rect x="292" y="442" width="54" height="70" rx="27"/>
+    <rect x="390" y="442" width="54" height="70" rx="27"/>
+  </g>
+  <path fill="#8daee1" d="M280 340H456Q452 359 439 375L444 468 390 471 386 407Q368 411 350 407L346 471 292 468 297 375Q283 357 280 340Z"/>
+  <path fill="#fbf1cf" d="M280 347Q252 208 320 186H419Q482 200 455 347Z"/>
+  <!-- Head -->
+  <g class="head">
+    <ellipse cx="368" cy="114.5" rx="134.5" ry="114.5" fill="#f2d1a5"/>
+    <path fill="#daa985" d="M236 92Q241 65 260 45L240 35C222 26 231 0 246 0H368C430 0 485 38 500 92Q464 93 430 58Q367 79 303 62Q269 95 236 92Z"/>
+    <g fill="#eda1ab">
+      <ellipse cx="286" cy="150" rx="30.5" ry="24"/>
+      <ellipse cx="450" cy="150" rx="30.5" ry="24"/>
+    </g>
+    <g stroke="#4e5660" fill="none" stroke-width="15" stroke-linecap="round">
+      <path class="eyes" d="M303.5 114.5V127M432.5 114.5V127"/>
+      <path d="M351 126Q368 142 385 126"/>
+    </g>
+  </g>
+  <!-- The elbow carries the wrist, which pivots the passport. -->
+  <g class="arm">
+    <g class="book">
+      <path fill="#e16e7e" d="M18 199L109 107Q158 64 206 112L317 223Q362 268 317 316L226 407Q203 426 182 406L18 243Q1 222 18 199Z"/>
+      <path fill="#e7889d" d="M135 91Q174 78 206 112L317 223Q362 268 317 316L230 403Q97 280 135 91Z"/>
+      <g transform="translate(158 219) rotate(-45)" fill="none" stroke-linejoin="round" stroke="#f6ee86" stroke-width="15">
+        <circle r="65.5"/>
+        <path d="M-65 0H65M0-65Q-48 0 0 65Q48 0 0-65Z"/>
+        <path d="M-27 116H27" stroke="white" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path fill="#f2d1a5" d="M383 258L346 260A27 27 0 0 0 346 314H386Z"/>
+    <path fill="#f7dfb7" d="M372 260Q420 258 433 216C444 181 494 199 483 236Q461 305 379 314Z"/>
+  </g>
+</svg>
