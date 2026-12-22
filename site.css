@@ -70,7 +70,7 @@ summary{padding:18px 0;cursor:pointer;font-weight:600}
  nav a:hover,.link:hover,summary:hover{color:var(--red)}
  .cta:hover{background:#a42341}
  .slide:hover{transform:translateY(-4px)}
- button:not(.slide):enabled:hover{background:#f9e8e5}
+ .controls button:enabled:hover,dialog button:enabled:hover{background:#f9e8e5}
 }
 button:enabled:active,.cta:active{transform:scale(.97)}
 @media(max-width:970px){

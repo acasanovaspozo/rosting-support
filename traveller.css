@@ -1,7 +1,7 @@
 .traveller {
   position: fixed;
   right: max(22px, env(safe-area-inset-right));
-  bottom: calc(var(--lift, 0px) + 20px + env(safe-area-inset-bottom));
+  bottom: calc(20px + env(safe-area-inset-bottom));
   z-index: 2;
   display: flex;
   align-items: center;
@@ -9,7 +9,7 @@
   pointer-events: none;
 }
 .traveller[hidden], body:has(dialog[open]) .traveller { display: none }
-.traveller button { pointer-events: auto }
+.traveller button { pointer-events: auto; appearance: none; background: transparent; -webkit-tap-highlight-color: transparent }
 .passport {
   width: 64px;
   height: 68px;
@@ -33,7 +33,6 @@
   height: auto;
   filter: drop-shadow(0 2px 2px #75302924);
 }
-.traveller .passport:hover, .traveller .dismiss:hover { background: transparent }
 .notice {
   order: -1;
   position: relative;
@@ -69,7 +68,7 @@
 }
 .dismiss:hover { color: var(--red) }
 @media (max-width: 800px) {
-  .traveller { right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--lift, 0px) + 12px + env(safe-area-inset-bottom)) }
+  .traveller { right: max(12px, env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)) }
   .passport { width: 48px; height: 54px }
   .notice { font-size: 12px; padding: 9px 34px 9px 12px }
   .notice strong { font-size: 14px }

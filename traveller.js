@@ -11,17 +11,9 @@ function announce(open) {
   passport.setAttribute('aria-expanded', String(open));
 }
 
-function positionTraveller() {
+function localizeTraveller() {
   const spanish = document.documentElement.lang === 'es';
-  const hero = document.querySelector('body > div:not([hidden]) .hero');
-  traveller.hidden = scrollY > 48 || innerWidth < 300;
-  if (traveller.hidden) return;
-  const bounds = hero.getBoundingClientRect();
-  const floor = Math.min(innerHeight, bounds.bottom);
-  traveller.style.setProperty('--lift', (innerHeight - floor) + 'px');
-  traveller.hidden = innerWidth <= 800 && floor - hero.querySelector('.cta').getBoundingClientRect().bottom < 115;
-  if (traveller.hidden) return;
-
+  traveller.hidden = false;
   if (traveller.lang === document.documentElement.lang) return;
   traveller.lang = document.documentElement.lang;
   passport.setAttribute('aria-label', spanish ? 'Lanzamiento de Rosting' : 'Rosting launch');
@@ -44,12 +36,11 @@ function closeTraveller() {
   clearTimeout(collapseTimer);
   document.querySelector('body > div:not([hidden]) .cta').focus({preventScroll:true});
   traveller.remove();
-  for (const event of events) window.removeEventListener(event, positionTraveller);
+  window.removeEventListener('hashchange', localizeTraveller);
 }
 dismiss.onclick = closeTraveller;
 traveller.onkeydown = event => {
   if (event.key === 'Escape') closeTraveller();
 };
-const events = ['scroll', 'resize', 'hashchange'];
-for (const event of events) window.addEventListener(event, positionTraveller, {passive:true});
-positionTraveller();
+window.addEventListener('hashchange', localizeTraveller);
+localizeTraveller();
