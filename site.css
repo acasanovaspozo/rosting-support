@@ -70,7 +70,7 @@ summary{padding:18px 0;cursor:pointer;font-weight:600}
  nav a:hover,.link:hover,summary:hover{color:var(--red)}
  .cta:hover{background:#a42341}
  .slide:hover{transform:translateY(-4px)}
- .controls button:enabled:hover,dialog button:enabled:hover{background:#f9e8e5}
+ .controls button:enabled:hover,dialog > button:enabled:hover{background:#f9e8e5}
 }
 button:enabled:active,.cta:active{transform:scale(.97)}
 @media(max-width:970px){
@@ -107,3 +107,77 @@ button:enabled:active,.cta:active{transform:scale(.97)}
  .phone{border-width:1px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none}}
+
+/* Keep the artwork independent of the text and the controls. */
+.scene, .phone { pointer-events:none }
+.scene .phone { z-index:1 }
+.scene svg path:first-child { transform-box:fill-box }
+dialog { margin:auto; border:0 }
+dialog button { z-index:1 }
+dialog img {
+  touch-action:pan-y pinch-zoom;
+  aspect-ratio:900/1951;
+  width:min(90vw, calc((92dvh - 52px) * 900 / 1951));
+  height:auto;
+  color:white;
+}
+.preview-nav {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  margin-top:10px;
+  color:white;
+  font-variant-numeric:tabular-nums;
+  font-size:15px;
+}
+.preview-nav button {
+  position:static;
+  background:#ffffff14;
+  border-color:#ffffff55;
+  color:white;
+  line-height:1;
+}
+.preview-nav button:enabled:hover { background:#ffffff35 }
+@media (prefers-reduced-motion:no-preference) {
+  dialog[open]::backdrop { animation:shade-in 260ms ease-out }
+  @keyframes shade-in { from { background:transparent } }
+  .cta span { transition:transform 180ms ease-out }
+  .cta:hover span { transform:translateY(3px) }
+}
+
+/* Shared language indicator and pointer feedback */
+.switch { position:relative; isolation:isolate; display:grid; grid-template-columns:1fr 1fr; text-align:center }
+.switch [aria-pressed=true] { background:none; box-shadow:none }
+.switch::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:4px 50% 4px 4px;
+  border-radius:22px;
+  background:white;
+  box-shadow:0 1px 4px #3c231920;
+}
+[lang="es"] > header .switch::before { transform:translateX(100%) }
+.cta, .controls button, .preview-nav button { position:relative; overflow:hidden }
+.preview-nav button { top:auto; right:auto }
+.press-wave {
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  background:currentColor;
+  transform:translate(-50%,-50%);
+  opacity:0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .switch.changing::before { animation:select-language 280ms cubic-bezier(.2,.8,.25,1) }
+  @keyframes select-language { from { transform:translateX(var(--previous)) } }
+  .cta, .controls button, .preview-nav button { transition:transform 120ms ease-out, background-color 160ms }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .slide img { transition:transform 300ms cubic-bezier(.2,.75,.22,1) }
+  .slide:hover img {
+    transform:perspective(1000px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) scale(.985);
+    transition-duration:140ms;
+  }
+}
